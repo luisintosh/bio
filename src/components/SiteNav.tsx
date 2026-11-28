@@ -1,34 +1,28 @@
-import { navLinks, profile } from '../data/content'
-import { Corner } from './decor/Decor'
+import { mailto, navLinks, profile } from '../data/content'
+import { Picture } from './Picture'
 import './SiteNav.css'
 
-const EXTERNAL_LINKS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/luismendieta' },
-  { label: 'GitHub', href: 'https://github.com/luisintosh' },
-]
+type SiteNavProps = {
+  /** Marks Home as the current page. */
+  home?: boolean
+}
 
-export function SiteNav() {
+/** The site's one nav: a bar fixed to the bottom of the screen, on every page. */
+export function SiteNav({ home = false }: SiteNavProps) {
   return (
     <nav className="site-nav" aria-label="Main">
-      <Corner position="tl" />
-      <Corner position="tr" />
-      <a className="site-nav__name" href="/">
-        {profile.name}
+      <a className="site-nav__home" href="/" aria-current={home ? 'page' : undefined}>
+        <Picture src={profile.image} alt="" className="site-nav__avatar" width={32} height={32} />
+        <span className="site-nav__home-label">Home</span>
       </a>
-      <ul className="site-nav__links">
-        {navLinks.map((link) => (
-          <li key={link.label}>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))}
-        {EXTERNAL_LINKS.map((link) => (
-          <li key={link.label}>
-            <a href={link.href} target="_blank" rel="noreferrer">
-              {link.label} <span aria-hidden>↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {navLinks.map((link) => (
+        <a key={link.label} href={link.href} className={link.wideOnly ? 'site-nav__wide' : undefined}>
+          {link.label}
+        </a>
+      ))}
+      <a className="site-nav__cta" href={mailto}>
+        Email me <span aria-hidden>↗</span>
+      </a>
     </nav>
   )
 }

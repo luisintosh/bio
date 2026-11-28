@@ -39,7 +39,7 @@ The site sits alongside his LinkedIn and GitHub profiles. Luis works remotely fr
 
 ## Brand Commitments
 
-The name is Luis Mendieta, the role title is Senior Full-Stack AI Engineer, and the domain is `luism.dev`. The headline is "Full-stack AI engineer. I ship what works." and the subhead is "I build AI into real products, and plain software when that’s the better fix. I start with the people who have the problem, prototype fast, and ship to production." Don't add observability claims or metrics until Luis supplies an example.
+The name is Luis Mendieta, the role title is Senior Full-Stack AI Engineer, and the domain is `luism.dev`. The headline is "I fix problems. Code is the easy part." and the subhead is "Full-stack AI engineer. I learn how your team works, then ship what helps." Both sit at the top left of the hero, over the particle face, and the site's only nav is a sticky bar at the bottom of the screen. Don't add observability claims or metrics until Luis supplies an example.
 
 ## Evidence on Hand
 

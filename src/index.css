@@ -7,7 +7,7 @@
   --white: #ffffff;
   --column: 880px;
   --border: 1px solid var(--ink);
-  --font: 'JetBrains Mono', ui-monospace, monospace;
+  --font: 'DM Sans', system-ui, sans-serif;
 }
 
 *,
@@ -112,7 +112,8 @@ main:focus {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  padding: 40px 16px 48px;
+  /* The bottom leaves room for the fixed nav bar. */
+  padding: 40px 16px 112px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,9 +137,9 @@ main:focus {
 
 .section-title {
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.05;
 }
 
@@ -150,7 +151,7 @@ main:focus {
 
 @media (max-width: 640px) {
   .page {
-    padding: 24px 0 32px;
+    padding: 24px 0 96px;
   }
 
   .column {

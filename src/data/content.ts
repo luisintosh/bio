@@ -1,9 +1,11 @@
 export const profile = {
   name: 'Luis Mendieta',
   role: 'Senior Full-Stack AI Engineer',
-  headline: 'Full-stack AI engineer.\nI ship what works.',
-  subhead:
-    'I build AI into real products, and plain software when that’s the better fix. I start with the people who have the problem, prototype fast, and ship to production.',
+  greeting: 'hey, I’m Luis',
+  headline: 'I fix problems.\nCode is the easy part.',
+  /** The headline's word that gets the underline. */
+  headlineEmphasis: 'easy',
+  subhead: 'Full-stack AI engineer. I learn how your team works, then ship what helps.',
   location: 'Remote from San Luis Potosí, Mexico (UTC−6)',
   /** San Luis Potosí, shown in the hero's footer. */
   coordinates: '22.15°N 100.98°W · UTC−6',
@@ -20,7 +22,8 @@ export const navLinks = [
   { label: 'Work', href: '/#work' },
   { label: 'Experience', href: '/#experience' },
   // Every page has a contact section, so this one stays on the current page.
-  { label: 'Email', href: '#contact' },
+  // Phones hide it: the bar's "Email me" button already does its job there.
+  { label: 'Contact', href: '#contact', wideOnly: true },
 ]
 
 export type CaseStudySlug = 'act' | 'solodev' | 'ultra'

@@ -1,6 +1,6 @@
 /**
- * The home page's motion outside the sky: the hero's name decodes on arrival, and when
- * the Intro first scrolls into view its headline decodes and the polaroid drops onto
+ * The home page's motion outside the sky: the hero's headline decodes on arrival, and
+ * when the Intro first scrolls into view its facts rise in and the polaroid drops onto
  * the page.
  *
  * Every animation runs "from" a start state back to the element's own CSS, so the page
@@ -80,15 +80,6 @@ export function decode(chars: HTMLElement[], delay: number, duration: number): (
   return settle
 }
 
-/** Shows random glyphs in place of each character until `decode` settles them. */
-function scramble(chars: HTMLElement[]): void {
-  chars.forEach((c) => {
-    if (!c.textContent?.trim()) return
-    c.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-    c.classList.add('is-scrambled')
-  })
-}
-
 /**
  * Sets the Intro's start frames now, and plays them the first time the Intro scrolls
  * into view. Returns a cleanup that finishes everything.
@@ -97,8 +88,7 @@ export function playIntro(): () => void {
   const intro = document.querySelector<HTMLElement>('.intro')
   const polaroid = document.querySelector<HTMLElement>('.intro__polaroid')
   const card = document.querySelector<HTMLElement>('.intro__card')
-  const chars = [...document.querySelectorAll<HTMLElement>('.intro__decode > span')]
-  const rest = [...document.querySelectorAll<HTMLElement>('.intro__subhead, .intro__facts > div, .intro__email')]
+  const rest = [...document.querySelectorAll<HTMLElement>('.intro__facts > div, .intro__email')]
   if (!intro) return () => {}
 
   const animations: Animation[] = []
@@ -137,20 +127,8 @@ export function playIntro(): () => void {
     )
   }
 
-  // Scrambled now, so the headline never shows plain text before it decodes.
-  const finals = chars.map((c) => c.textContent ?? '')
-  scramble(chars)
-  let settleHeadline = () => {
-    chars.forEach((c, i) => {
-      c.textContent = finals[i]
-      c.classList.remove('is-scrambled')
-    })
-  }
-
   const play = () => {
     animations.forEach((a) => a.play())
-    chars.forEach((c, i) => (c.textContent = finals[i]))
-    settleHeadline = decode(chars, 100, 1300)
   }
 
   const observer = new IntersectionObserver(
@@ -166,7 +144,6 @@ export function playIntro(): () => void {
   return () => {
     observer.disconnect()
     animations.forEach((a) => a.finish())
-    settleHeadline()
   }
 }
 

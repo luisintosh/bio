@@ -14,13 +14,14 @@ const hasHero = Astro.slots.has('hero')
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<header>
+  <SiteNav home={hasHero} />
+</header>
+
 <slot name="hero" />
 
 <div class="page">
   <div class="column">
-    <header>
-      <SiteNav />
-    </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>

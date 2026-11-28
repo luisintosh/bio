@@ -39,25 +39,7 @@
   pointer-events: none;
 }
 
-.intro__decode > .is-scrambled {
-  color: var(--accent);
-}
-
-.intro__headline {
-  font-size: clamp(32px, 5.6vw, 50px);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.intro__subhead {
-  margin-top: 24px;
-  max-width: 34em;
-}
-
 .intro__facts {
-  margin-top: 20px;
   font-size: 14px;
   line-height: 1.5;
 }

@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react'
-import { navLinks, profile } from '../data/content'
+import { Fragment, useLayoutEffect, useRef } from 'react'
+import { profile } from '../data/content'
 import { decode, shouldPlayIntro } from '../intro/cinematic'
 import './Hero.css'
 
@@ -8,26 +8,15 @@ import './Hero.css'
  * Sky.tsx); this is the text around it, which fades out as the page scrolls.
  */
 export function Hero() {
-  const nameRef = useRef<HTMLSpanElement>(null)
+  const headlineRef = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
-    if (!shouldPlayIntro() || !nameRef.current) return
-    return decode([...nameRef.current.querySelectorAll<HTMLElement>('span')], 120, 700)
+    if (!shouldPlayIntro() || !headlineRef.current) return
+    return decode([...headlineRef.current.querySelectorAll<HTMLElement>('.hero__char')], 120, 900)
   }, [])
 
   return (
     <section className="hero" aria-label="Introduction">
-      <nav className="hero__nav" aria-label="Sections">
-        <span className="hero__brand">{profile.name}</span>
-        <ul>
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
       <img
         className="hero__poster"
         src="/assets/hero/face-poster.webp"
@@ -38,33 +27,34 @@ export function Hero() {
         loading="lazy"
       />
 
-      <div className="hero__title">
-        <p className="hero__name">
-          <span className="sr-only">{profile.name}</span>
-          {/* One span per character so it can decode in place. */}
-          <span ref={nameRef} aria-hidden>
-            {[...profile.name].map((char, i) => (
-              <span key={i}>{char}</span>
+      <div className="hero__copy">
+        <p className="hero__greeting">// {profile.greeting}</p>
+        <h1 className="hero__headline">
+          <span className="sr-only">{profile.headline}</span>
+          {/* One span per character so it can decode in place; words never break apart. */}
+          <span ref={headlineRef} aria-hidden>
+            {profile.headline.split('\n').map((line, l) => (
+              <span key={l} className="hero__line">
+                {line.split(' ').map((word, w) => (
+                  <Fragment key={w}>
+                    {w > 0 && ' '}
+                    <span className={word === profile.headlineEmphasis ? 'hero__word hero__em' : 'hero__word'}>
+                      {[...word].map((char, c) => (
+                        <span key={c} className="hero__char">
+                          {char}
+                        </span>
+                      ))}
+                    </span>
+                  </Fragment>
+                ))}
+              </span>
             ))}
           </span>
-        </p>
-        <p className="hero__meta">
-          <span>// luism.dev</span>
-          <span>©{new Date().getFullYear()}</span>
-        </p>
+        </h1>
+        <p className="hero__subhead">{profile.subhead}</p>
       </div>
 
-      <p className="hero__role">
-        {profile.role}. Problem first, then prototype, then production.
-      </p>
-
-      <div className="hero__foot">
-        <span>{profile.coordinates}</span>
-        <span className="hero__scroll">
-          <i aria-hidden />
-          Scroll
-        </span>
-      </div>
+      <p className="hero__coords">{profile.coordinates}</p>
     </section>
   )
 }

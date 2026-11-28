@@ -56,17 +56,8 @@ export function Intro() {
         </div>
       </div>
 
-      <h1 className="intro__headline">
-        <span className="sr-only">{profile.headline}</span>
-        {/* One span per character so the opening shot can decode it in place. */}
-        <span className="intro__decode" aria-hidden>
-          {[...profile.headline].map((char, i) =>
-            // A newline in the headline starts its second sentence on a new line.
-            char === '\n' ? <br key={i} /> : <span key={i}>{char}</span>,
-          )}
-        </span>
-      </h1>
-      <p className="body-text intro__subhead">{profile.subhead}</p>
+      {/* The headline lives in the hero; this section is the quick facts about me. */}
+      <h2 className="sr-only">About {profile.name}</h2>
 
       <dl className="intro__facts">
         <div>
