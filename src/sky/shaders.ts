@@ -209,11 +209,11 @@ float clouds(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a 
 
 vec3 sky(vec2 px){
   vec2 uv = px / uRes;
-  vec3 c = mix(vec3(.72, .87, .93), vec3(.44, .75, .86), smoothstep(0., 1., uv.y));
+  vec3 c = mix(vec3(.769, .859, .965), vec3(.231, .545, .922), smoothstep(0., 1., uv.y));
   c += (clouds(px * .0016 + vec2(uTime * .012, uScrollPx * .0006)) - .5) * .09;
   // Paper glow behind the face, fading out with the hero.
   vec2 g = (px - uGlow) / vec2(uRes.x * .36, uRes.y * .55);
-  c = mix(c, vec3(.961, .961, .949), exp(-dot(g, g) * 1.6) * uHero * .92);
+  c = mix(c, vec3(.961, .957, .941), exp(-dot(g, g) * 1.6) * uHero * .92);
   return c;
 }
 

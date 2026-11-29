@@ -57,9 +57,9 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
   gl.bindVertexArray(gl.createVertexArray())
 
   gl.useProgram(draw.prog)
-  gl.uniform3fv(draw.u('uInk'), hex('#1c1c1c'))
-  gl.uniform3fv(draw.u('uAccent'), hex('#2352de'))
-  gl.uniform3fv(draw.u('uDeep'), hex('#1f6f92'))
+  gl.uniform3fv(draw.u('uInk'), hex('#151515'))
+  gl.uniform3fv(draw.u('uAccent'), hex('#c8f03c'))
+  gl.uniform3fv(draw.u('uDeep'), hex('#1e3a6e'))
 
   // ------------------------------------------------------------ textures
   // Units: 0 luma atlas, 1 particle state (read), 2 particle homes, 3 scene, 4 depth atlas,

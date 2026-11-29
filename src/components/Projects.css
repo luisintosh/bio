@@ -79,9 +79,9 @@
 
 .project__title {
   font-size: 23px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   line-height: 1.1;
 }
 

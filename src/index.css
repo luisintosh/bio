@@ -1,13 +1,16 @@
 :root {
-  --mat: #68b8d7;
-  --paper: #f5f5f2;
-  --ink: #1c1c1c;
-  --accent: #2352de;
+  --mat: #3b8beb;
+  --sky: #c4dbf6;
+  --slate: #8590aa;
+  --paper: #f5f4f0;
+  --ink: #151515;
+  --accent: #c8f03c;
   --solodev: #f4c95d;
   --white: #ffffff;
   --column: 880px;
   --border: 1px solid var(--ink);
   --font: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
 }
 
 *,
@@ -25,7 +28,7 @@ html {
 body {
   font-family: var(--font);
   color: var(--ink);
-  background: #68b8d7;
+  background: var(--mat);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -37,7 +40,7 @@ body {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #b8deed 0%, #70bfdb 100%);
+  background: linear-gradient(180deg, var(--sky) 0%, var(--mat) 100%);
 }
 
 .sr-only {
@@ -83,7 +86,7 @@ blockquote {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -137,9 +140,9 @@ main:focus {
 
 .section-title {
   font-size: 28px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   line-height: 1.05;
 }
 

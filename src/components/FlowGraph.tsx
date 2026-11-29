@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import './FlowGraph.css'
 
 /* Match the page tokens in index.css; SVG presentation attributes can't read CSS variables. */
-export const INK = '#1c1c1c'
+export const INK = '#151515'
 
 /** The dot grid shared by the homepage diagrams. Prefix keeps SVG ids unique. */
 export function FlowDefs({ prefix, children }: { prefix: string; children?: ReactNode }) {

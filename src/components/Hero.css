@@ -17,7 +17,7 @@
   top: clamp(72px, 13vh, 128px);
   left: 40px;
   /* Narrow enough to stay left of the face, which is centered and about 60% of the width. */
-  width: min(34vw, 600px);
+  width: min(38vw, 600px);
   opacity: var(--hero, 1);
   transform: translateY(calc((1 - var(--hero, 1)) * -60px));
 }
@@ -29,10 +29,11 @@
 
 .hero__headline {
   margin-top: 18px;
-  font-size: clamp(34px, 4vw, 64px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-size: clamp(34px, 3.4vw, 60px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
   text-wrap: wrap;
 }
 
@@ -45,15 +46,13 @@
 }
 
 .hero__em {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.12em;
-  text-decoration-skip-ink: none;
+  font-style: italic;
+  padding: 0 0.08em;
+  background: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 94%, transparent 94%);
 }
 
 .hero__headline .is-scrambled {
-  color: var(--accent);
+  background: var(--accent);
 }
 
 .hero__subhead {
@@ -78,7 +77,7 @@
 }
 
 .sky-static .hero {
-  background: radial-gradient(ellipse 36% 55% at 50% 50%, rgba(245, 245, 242, 0.92), rgba(245, 245, 242, 0) 100%);
+  background: radial-gradient(ellipse 36% 55% at 50% 50%, rgba(245, 244, 240, 0.92), rgba(245, 244, 240, 0) 100%);
 }
 
 .sky-static .hero__poster {

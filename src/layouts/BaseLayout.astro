@@ -29,7 +29,7 @@ const imageUrl = new URL(image.path, Astro.site)
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff" />
+    <meta name="theme-color" content="#3b8beb" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{fullTitle}</title>
@@ -56,9 +56,9 @@ const imageUrl = new URL(image.path, Astro.site)
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Only weights used in CSS: 300 to 600 -->
+    <!-- DM Sans 300 to 600 for text; DM Serif Display (regular and italic) for headlines -->
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&family=DM+Serif+Display:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <slot name="head" />

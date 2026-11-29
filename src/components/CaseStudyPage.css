@@ -27,9 +27,9 @@
 
 .case__h2 {
   font-size: 22px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   line-height: 1.1;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .case__crumbs a:hover {
-  color: var(--accent);
+  background: var(--accent);
 }
 
 .case__crumbs [aria-current] {
@@ -77,9 +77,9 @@
 .case__title {
   max-width: 15em;
   font-size: clamp(32px, 5.4vw, 50px);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   line-height: 1;
 }
 
@@ -355,7 +355,7 @@
 }
 
 .case__quote a:hover {
-  color: var(--accent);
+  background: var(--accent);
 }
 
 /* ---------- Try it (SoloDev) ---------- */
@@ -407,6 +407,7 @@
 
 .case__button:hover {
   background: var(--accent);
+  color: var(--ink);
 }
 
 /* ---------- Next ---------- */
@@ -433,9 +434,9 @@
   grid-column: 1;
   max-width: 22em;
   font-size: 20px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   line-height: 1.15;
 }
 

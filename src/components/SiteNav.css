@@ -40,7 +40,7 @@
 }
 
 .site-nav a:focus-visible {
-  outline-color: var(--solodev);
+  outline-color: var(--sky);
 }
 
 .site-nav .site-nav__home {
@@ -66,12 +66,12 @@
 .site-nav .site-nav__cta {
   margin-left: 4px;
   padding: 0 18px;
-  background: var(--solodev);
+  background: var(--accent);
   color: var(--ink);
 }
 
 .site-nav .site-nav__cta:hover {
-  background: #f7d67f;
+  background: #b5e02e;
 }
 
 @media (max-width: 640px) {
