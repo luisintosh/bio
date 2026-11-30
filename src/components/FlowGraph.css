@@ -23,7 +23,7 @@
 
 .flow-graph__node .flow-graph__small {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .flow-graph__hub {
@@ -33,13 +33,13 @@
 
 .flow-graph .flow-graph__loop {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   text-anchor: end;
 }
 
 .flow-graph .flow-graph__side text {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   text-anchor: end;
 }
 
@@ -49,7 +49,7 @@
 
 .flow-graph .flow-graph__note {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* A person decides here: the one solid block in each diagram. */

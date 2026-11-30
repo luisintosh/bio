@@ -11,6 +11,8 @@
   --border: 1px solid var(--ink);
   --font: 'DM Sans', system-ui, sans-serif;
   --font-display: 'DM Serif Display', Georgia, serif;
+  /* The text cut of the same face: wider spacing and sturdier hairlines for titles under ~32px. */
+  --font-title: 'DM Serif Text', Georgia, serif;
 }
 
 *,
@@ -132,7 +134,7 @@ main:focus {
 
 .eyebrow {
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -140,7 +142,7 @@ main:focus {
 
 .section-title {
   font-size: 28px;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-weight: 400;
   letter-spacing: -0.005em;
   line-height: 1.05;
@@ -148,8 +150,8 @@ main:focus {
 
 .body-text {
   font-size: 16px;
-  font-weight: 300;
-  line-height: 2;
+  font-weight: 400;
+  line-height: 1.75;
 }
 
 @media (max-width: 640px) {

@@ -27,7 +27,7 @@
 
 .case__h2 {
   font-size: 22px;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-weight: 400;
   letter-spacing: -0.005em;
   line-height: 1.1;
@@ -87,7 +87,7 @@
   max-width: 44em;
   margin-top: 24px;
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -116,7 +116,7 @@
 
 .case__facts dt {
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .case__facts dd {
@@ -210,7 +210,7 @@
 .case__arc p {
   margin-top: 10px;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -265,7 +265,7 @@
 .case__calls p {
   max-width: 60ch;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -325,7 +325,7 @@
 .case__quote blockquote p {
   max-width: 34em;
   font-size: 20px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.55;
   text-indent: -0.5ch;
@@ -388,7 +388,7 @@
 }
 
 .case__muted {
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .case__button {
@@ -434,7 +434,7 @@
   grid-column: 1;
   max-width: 22em;
   font-size: 20px;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-weight: 400;
   letter-spacing: -0.005em;
   line-height: 1.15;

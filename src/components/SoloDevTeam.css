@@ -81,7 +81,7 @@
 .team__solo p,
 .team__fix p {
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -209,7 +209,7 @@
 
 .team__run i {
   font-style: normal;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .team__fix .team__run {
@@ -289,7 +289,7 @@
 
 .team__agent--reviewer small {
   font-size: 11px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .team__lenses {
@@ -301,7 +301,7 @@
 
 .team__risky {
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
   opacity: 0.25;
   transition: opacity 0.35s var(--ease);
 }
@@ -348,7 +348,7 @@
 .team__pr span {
   padding-left: 8px;
   border-left: 1px solid currentColor;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .team__pr.is-on {
