@@ -2,74 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<!-- Source for public/og-image-2.jpg (2400×1260). Steps to re-render are next to the og:image tag in index.html. -->
+<!-- Source for public/og-image-4.jpg (2400×1260). Steps to re-render are next to the image prop in src/pages/index.astro. -->
 <meta name="robots" content="noindex" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=block" rel="stylesheet" />
 <style>
   /* Laid out at 1200×630 and captured at 2× (2400×1260). LinkedIn shows it about 550px wide,
-     so every size here shrinks to under half: keep text 40px or larger. */
+     so every size here shrinks to under half: keep text 26px or larger. Same look as the LinkedIn
+     banner: off-white paper, the site's sky glowing in from one corner, light film grain. */
+  :root { --paper: #f5f4f0; --ink: #151515; --accent: #c8f03c; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    font-family: 'JetBrains Mono', monospace;
-    color: #1c1c1c;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
     background:
-      radial-gradient(ellipse 520px 220px at 12% 96%, rgba(255,255,255,.6), transparent 70%),
-      radial-gradient(ellipse 600px 240px at 88% 4%, rgba(255,255,255,.5), transparent 70%),
-      #68b8d7;
-    padding: 22px;
+      radial-gradient(ellipse 50% 95% at 100% 100%, rgba(59,139,235,.95), rgba(59,139,235,.35) 45%, transparent 75%),
+      radial-gradient(ellipse 36% 70% at 84% 0%, rgba(196,219,246,.9), transparent 70%),
+      var(--paper);
   }
-  .card {
-    height: 100%;
-    background: #fff;
-    box-shadow: 0 10px 32px rgba(0,0,0,.18);
-    padding: 40px 36px 40px 52px;
-    display: grid;
-    grid-template-columns: 1fr 450px;
-    gap: 36px;
-    align-items: center;
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .18; }
+  .copy {
+    position: absolute; inset: 64px 72px 60px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
-  .text { display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
-  .name { font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+  .eyebrow { font-size: 26px; text-transform: uppercase; letter-spacing: .07em; font-weight: 500; opacity: .75; }
+  .eyebrow span { opacity: .5; margin: 0 10px; }
   h1 {
-    font-size: 58px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
+    font-family: 'DM Serif Display', serif; font-weight: 400;
+    font-size: 104px; line-height: 1; letter-spacing: -.015em;
   }
-  .url {
-    padding-top: 16px;
-    border-top: 2px dotted rgba(28,28,28,.45);
-    font-size: 36px;
-    color: #2352de;
-    font-weight: 500;
+  em {
+    padding: 0 .08em;
+    background: linear-gradient(transparent 54%, var(--accent) 54%, var(--accent) 92%, transparent 92%);
   }
-  .polaroid {
-    transform: rotate(2deg);
-    background: #fff;
-    padding: 18px 18px 56px;
-    box-shadow: 3px 4px 0 rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.2);
+  .foot { display: flex; align-items: center; justify-content: space-between; }
+  .ask { font-size: 32px; display: flex; align-items: center; gap: 22px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
+    padding: 12px 28px 12px 22px; font-weight: 600; font-size: 30px;
   }
-  .polaroid img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.05);
-  }
+  .pill svg { width: 30px; height: 30px; }
+  .site { font-size: 30px; font-weight: 500; letter-spacing: .02em; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="text">
-      <p class="name">Luis Mendieta</p>
-      <h1>Full-stack AI engineer.<br />I ship what works.</h1>
-      <p class="url">luism.dev</p>
-    </div>
-    <div class="polaroid">
-      <!-- The 1024px copy of the profile photo, so it stays sharp at 2×. -->
-      <img src="preview-image.jpg" alt="" />
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width="100%" height="100%" filter="url(#n)" />
+  </svg>
+  <div class="copy">
+    <p class="eyebrow">Luis Mendieta<span>·</span>Senior Full-Stack AI Engineer</p>
+    <h1>I fix problems.<br />Code is the <em>easy</em> part.</h1>
+    <div class="foot">
+      <p class="ask">Got a hard one?
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
+          Send me a message
+        </span>
+      </p>
+      <p class="site">luism.dev</p>
     </div>
   </div>
 </body>
