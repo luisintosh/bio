@@ -38,4 +38,45 @@ const hasHero = Astro.slots.has('hero')
   // Eased wheel scrolling; the sky reads the same scroll position, so they move as one.
   // Lenis turns its own smoothing off for visitors who prefer reduced motion.
   new Lenis({ autoRaf: true, anchors: true, lerp: 0.09 })
+
+  // Highlight the nav link of the section on screen: the last one whose top has passed
+  // 40% of the way down the screen. Above the first, Home (on the home page); at the very
+  // bottom, Contact, which is too short to reach that line on tall screens.
+  const nav = document.querySelector<HTMLElement>('.site-nav')
+  const home = nav?.querySelector<HTMLElement>('.site-nav__home')
+  const links = [...(nav?.querySelectorAll<HTMLElement>('a[data-section]') ?? [])]
+    .map((link) => ({ link, section: document.getElementById(link.dataset.section ?? '') }))
+    .filter((entry): entry is { link: HTMLElement; section: HTMLElement } => entry.section !== null)
+  const isHome = home?.hasAttribute('data-active') ?? false
+
+  let active: HTMLElement | null | undefined
+  const update = () => {
+    const line = window.innerHeight * 0.4
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    let next: HTMLElement | null = isHome && home ? home : null
+    for (const { link, section } of links) {
+      if (section.getBoundingClientRect().top <= line) next = link
+    }
+    if (atBottom && links.length) next = links[links.length - 1].link
+    if (next === active) return
+    active?.removeAttribute('data-active')
+    if (active && active !== home) active.removeAttribute('aria-current')
+    next?.setAttribute('data-active', '')
+    if (next && next !== home) next.setAttribute('aria-current', 'location')
+    active = next
+  }
+
+  let queued = false
+  const schedule = () => {
+    if (queued) return
+    queued = true
+    requestAnimationFrame(() => {
+      queued = false
+      update()
+    })
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  active = isHome ? home : null
+  update()
 </script>

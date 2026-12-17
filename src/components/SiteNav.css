@@ -47,7 +47,8 @@
   padding-left: 6px;
 }
 
-.site-nav .site-nav__home[aria-current='page'] {
+/* The page or section on screen: SiteShell's script moves it while scrolling. */
+.site-nav a[data-active] {
   background: rgba(255, 255, 255, 0.16);
 }
 
