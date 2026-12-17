@@ -7,7 +7,7 @@ export type SkyOptions = {
   face: boolean
   /** A crosshair that follows the pointer over the sky, with a live readout. */
   cursor?: { root: HTMLElement; label: HTMLElement; ring: HTMLElement }
-  /** Called if WebGL2 isn't usable or the context is lost; the page falls back to CSS. */
+  /** Called if the context is lost or the device is too slow even at the lowest tier; the page falls back to CSS. */
   onFail: () => void
 }
 
@@ -15,14 +15,72 @@ const LUMA_URL = '/assets/hero/face-luma.webp'
 const DEPTH_URL = '/assets/hero/face-depth.webp'
 const MAX_PARTICLES = 80_000
 
+/**
+ * Quality tiers, best first. The engine starts at the best one the device hints allow and
+ * steps down while frames come in slow; past the last tier it gives up for the poster.
+ * `dpr` caps the canvas resolution, `density` scales the particle count, `octaves` is how
+ * many cloud layers the composite pass draws per pixel.
+ */
+const TIERS = [
+  { dpr: 2, density: 1, octaves: 5 },
+  { dpr: 1.5, density: 1, octaves: 3 },
+  { dpr: 1, density: 0.7, octaves: 2 },
+  { dpr: 1, density: 0.45, octaves: 0 },
+]
+const TIER_KEY = 'sky-tier' // remembered for the session, so the next page starts there
+const SLOW_MS = 22 // median frame slower than this (under ~45 fps): step down a tier
+const HOPELESS_MS = 40 // at the last tier, slower than this (under 25 fps) twice: poster
+const WARMUP_FRAMES = 30 // shader compiles and image decodes make the first frames slow
+const SAMPLE_FRAMES = 40
+
+const readTier = (): number | 'off' | null => {
+  try {
+    const v = sessionStorage.getItem(TIER_KEY)
+    if (v === 'off') return 'off'
+    const n = Number(v)
+    return v !== null && Number.isInteger(n) && n >= 0 && n < TIERS.length ? n : null
+  } catch {
+    return null
+  }
+}
+const saveTier = (tier: number | 'off') => {
+  try {
+    sessionStorage.setItem(TIER_KEY, String(tier))
+  } catch {
+    // Storage blocked: the next page measures again.
+  }
+}
+
+/** Where to start without measurements: 2 GB devices skip the top tiers. */
+const initialTier = () => {
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+  return typeof memory === 'number' && memory <= 2 ? 2 : 0
+}
+
 type Program = { prog: WebGLProgram; u: (name: string) => WebGLUniformLocation | null }
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
 
 /** Starts the sky on `canvas`. Returns a stop function. Throws if WebGL2 can't run it. */
 export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => void {
+  const remembered = readTier()
+  if (remembered === 'off') {
+    onFail()
+    return () => {}
+  }
+  let tier = remembered ?? initialTier()
+
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' })
-  if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 float render targets unavailable')
+  if (!gl) throw new Error('WebGL2 unavailable')
+  // Particle state lives in float textures the sim pass renders into. Many cheap mobile
+  // GPUs can render to half floats but not full ones; fp16 is exact to a pixel across a
+  // phone screen and holds the velocities, so it is a fine fallback.
+  const stateFormat = gl.getExtension('EXT_color_buffer_float')
+    ? gl.RGBA32F
+    : gl.getExtension('EXT_color_buffer_half_float')
+      ? gl.RGBA16F
+      : 0
+  if (!stateFormat) throw new Error('WebGL2 float render targets unavailable')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let stopped = false
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -65,10 +123,10 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
   // Units: 0 luma atlas, 1 particle state (read), 2 particle homes, 3 scene, 4 depth atlas,
   // 5 scratch for creating textures.
 
-  const floatTex = (w: number, h: number, data: Float32Array | null) => {
+  const floatTex = (w: number, h: number, data: Float32Array | null, format: number = gl.RGBA32F) => {
     const t = gl.createTexture()!
     gl.bindTexture(gl.TEXTURE_2D, t)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data)
+    gl.texImage2D(gl.TEXTURE_2D, 0, format, w, h, 0, gl.RGBA, gl.FLOAT, data)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
     return t
@@ -77,6 +135,7 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
     const f = gl.createFramebuffer()!
     gl.bindFramebuffer(gl.FRAMEBUFFER, f)
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0)
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('framebuffer incomplete')
     return f
   }
   const imageTex = (unit: number, img: HTMLImageElement) => {
@@ -106,14 +165,17 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
   const build = () => {
     // Create textures on a spare unit, so none lands on a unit a sampler reads from.
     gl.activeTexture(gl.TEXTURE5)
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const quality = TIERS[tier]
+    dpr = Math.min(window.devicePixelRatio || 1, quality.dpr)
     W = window.innerWidth
     H = window.innerHeight
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
 
     // Phones get a finer grid: the face is narrower there, and the screen holds fewer particles.
-    const spacing = Math.max(W < 640 ? 4.5 : 6, Math.sqrt((W * H) / (0.9 * MAX_PARTICLES)))
+    // Lower tiers widen the spacing: half the density is half the particles.
+    const spacing =
+      Math.max(W < 640 ? 4.5 : 6, Math.sqrt((W * H) / (0.9 * MAX_PARTICLES))) / Math.sqrt(quality.density)
     const pts: number[] = []
     let row = 0
     for (let y = -spacing; y < H + spacing; y += spacing * 0.9, row++) {
@@ -131,7 +193,7 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
 
     home = floatTex(size, size, data)
     states = [0, 1].map(() => {
-      const tex = floatTex(size, size, new Float32Array(size * size * 4))
+      const tex = floatTex(size, size, new Float32Array(size * size * 4), stateFormat)
       return { tex, fbo: framebuffer(tex) }
     })
     sceneTex = gl.createTexture()!
@@ -226,8 +288,52 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
   if (face) document.documentElement.style.setProperty('--hero', '1')
   if (finePointer) document.documentElement.classList.add('sky-live')
 
+  // ------------------------------------------------------------ quality
+
+  let samples: number[] = []
+  let warmup = WARMUP_FRAMES
+  let hopeless = 0
+  let prevFrame = 0
+
+  const setTier = (next: number) => {
+    tier = next
+    saveTier(tier)
+    build()
+    // Stepping down mid-intro restarts the swarm, since build() puts every particle home.
+    needsInit = !reduced && faceReadyAt > 0 && performance.now() - faceReadyAt < 1500
+  }
+
+  /** Measures the time between frames and steps the quality down while it runs slow. */
+  const watch = (now: number) => {
+    const d = now - prevFrame
+    prevFrame = now
+    // A hidden tab or a long pause (a tab switch, a dialog) says nothing about the GPU.
+    if (document.hidden || d <= 0 || d > 250) return
+    if (warmup > 0) return void warmup--
+    samples.push(d)
+    if (samples.length < SAMPLE_FRAMES) return
+    samples.sort((a, b) => a - b)
+    const median = samples[samples.length >> 1]
+    samples = []
+    if (median <= SLOW_MS) {
+      hopeless = 0
+      return
+    }
+    if (tier < TIERS.length - 1) {
+      setTier(tier + 1)
+      warmup = 10
+    } else if (median > HOPELESS_MS && ++hopeless >= 2) {
+      saveTier('off')
+      stop()
+      onFail()
+    }
+  }
+
   const tick = (now: number) => {
+    if (stopped) return
     frame = requestAnimationFrame(tick)
+    watch(now)
+    if (stopped) return
     const scrollPx = window.scrollY
     const hero = face ? 1 - Math.min(1, Math.max(0, scrollPx / H)) : 0
 
@@ -363,6 +469,7 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
     gl.uniform1f(comp.u('uHero'), hero)
     gl.uniform1f(comp.u('uTime'), reduced ? 0 : t)
     gl.uniform1f(comp.u('uScrollPx'), scrollPx)
+    gl.uniform1i(comp.u('uOctaves'), TIERS[tier].octaves)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   frame = requestAnimationFrame(tick)

@@ -201,11 +201,18 @@ ${NOISE}
 uniform sampler2D uScene;
 uniform vec2 uRes, uCursor, uGlow;
 uniform float uDpr, uSpeed, uHero, uTime, uScrollPx;
+uniform int uOctaves;  // 0..5: slow devices draw fewer cloud layers, or none
 out vec4 o;
 
 vec4 scene(vec2 px){ return texture(uScene, vec2(px.x / uRes.x, 1. - px.y / uRes.y)); }
 
-float clouds(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.02; a *= .5; } return v; }
+// Normalised so fewer octaves keep the same average brightness as the full five.
+float clouds(vec2 p){
+  if (uOctaves == 0) return .484;
+  float v = 0., a = .5, n = 0.;
+  for (int i = 0; i < 5; i++){ if (i >= uOctaves) break; v += a * noise(p); n += a; p *= 2.02; a *= .5; }
+  return v / n * .96875;
+}
 
 vec3 sky(vec2 px){
   vec2 uv = px / uRes;

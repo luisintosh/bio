@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { useClientValue } from '../hooks/useClientValue'
 import './Sky.css'
 
-/** Low-power devices and data savers keep the plain CSS sky instead of the particles. */
+/** Devices with 1 GB or less and data savers keep the plain CSS sky instead of the particles. */
 function prefersStaticSky(): boolean {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
     .connection
   if (connection?.saveData) return true
   if (connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g') return true
+  // deviceMemory rounds down to a power of two, so 2 covers the many 3 GB phones; those
+  // still get the particles, and the engine lowers its quality if frames come in slow.
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
-  return typeof memory === 'number' && memory <= 2
+  return typeof memory === 'number' && memory < 2
 }
 
 /**
