@@ -22,7 +22,7 @@ export const navLinks = [
   { label: 'Work', href: '/#work' },
   { label: 'Experience', href: '/#experience' },
   // Every page has a contact section, so this one stays on the current page.
-  // Phones hide it: the bar's "Email me" button already does its job there.
+  // Phones hide it: the bar's "Message me" button already does its job there.
   { label: 'Contact', href: '#contact', wideOnly: true },
 ]
 
@@ -403,7 +403,6 @@ export const testimonials = {
 
 export const contact = {
   email: 'yo@luism.dev',
-  subject: '[luism.dev] Hello',
   title: 'Want to build something together?',
   location: `${profile.location}.`,
   links: [
@@ -412,4 +411,4 @@ export const contact = {
   ],
 }
 
-export const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`
+export const linkedinProfile = 'https://www.linkedin.com/in/luismendieta/'

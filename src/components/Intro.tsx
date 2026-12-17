@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { mailto, profile } from '../data/content'
+import { linkedinProfile, profile } from '../data/content'
 import { playIntro, shouldPlayIntro, tiltPolaroid } from '../intro/cinematic'
 import { Corner } from './decor/Decor'
 import { Picture } from './Picture'
@@ -86,8 +86,8 @@ export function Intro() {
         </div>
       </dl>
 
-      <a className="intro__email" href={mailto}>
-        Email me
+      <a className="intro__email" href={linkedinProfile} target="_blank" rel="noreferrer">
+        Message me on LinkedIn
       </a>
     </section>
   )

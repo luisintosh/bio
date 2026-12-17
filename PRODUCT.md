@@ -15,7 +15,7 @@ The site is for people who want to know how Luis works and what he has built:
 
 ## Product Purpose
 
-luism.dev is the personal site of Luis Mendieta, Senior Full-Stack AI Engineer. It shows his work and how he approaches problems, and makes it easy to get in touch to build something together or compare notes. Success means a visitor understands what he does and how he does it, and emails him when there's something worth talking about.
+luism.dev is the personal site of Luis Mendieta, Senior Full-Stack AI Engineer. It shows his work and how he approaches problems, and makes it easy to get in touch to build something together or compare notes. Success means a visitor understands what he does and how he does it, and messages him on LinkedIn when there's something worth talking about.
 
 ## Positioning
 
@@ -33,7 +33,7 @@ The site sits alongside his LinkedIn and GitHub profiles. Luis works remotely fr
 ## Capabilities and Constraints
 
 - The site has a home page and static case study pages for ACT, SoloDev, and Ultra at `/work/<slug>/`, plus a link to When Are You.
-- Contact is one email action to `yo@luism.dev`, with links to GitHub and LinkedIn.
+- Contact is one "Message me" action that opens his LinkedIn profile, with `yo@luism.dev` shown as a fallback and links to GitHub and LinkedIn.
 - Most site copy lives in `src/data/content.ts`.
 - The site is deployed to GitHub Pages at `www.luism.dev`.
 

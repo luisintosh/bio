@@ -1,4 +1,4 @@
-import { mailto, navLinks, profile } from '../data/content'
+import { linkedinProfile, navLinks, profile } from '../data/content'
 import { Picture } from './Picture'
 import './SiteNav.css'
 
@@ -20,8 +20,8 @@ export function SiteNav({ home = false }: SiteNavProps) {
           {link.label}
         </a>
       ))}
-      <a className="site-nav__cta" href={mailto}>
-        Email me <span aria-hidden>↗</span>
+      <a className="site-nav__cta" href={linkedinProfile} target="_blank" rel="noreferrer">
+        Message me <span aria-hidden>↗</span>
       </a>
     </nav>
   )
