@@ -5,7 +5,8 @@ import './Hero.css'
 
 /**
  * The home page's first screen. The face itself is drawn by the sky behind it (see
- * Sky.tsx); this is the text around it, which fades out as the page scrolls.
+ * Sky.tsx); this is the text around it, which fades out as the page scrolls. The still
+ * poster holds the face's place until the particles have it (or for good without WebGL2).
  */
 export function Hero() {
   const headlineRef = useRef<HTMLSpanElement>(null)
@@ -24,7 +25,7 @@ export function Hero() {
         width={1100}
         height={1100}
         decoding="async"
-        loading="lazy"
+        fetchPriority="high"
       />
 
       <div className="hero__copy">

@@ -239,6 +239,8 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
         imageTex(4, depth)
         faceReadyAt = performance.now()
         needsInit = !reduced
+        // The hero's still poster fades out while the particles take its place.
+        document.documentElement.classList.add('sky-face')
       })
       .catch((error) => console.error('[sky] face atlas failed to load', error))
   }
@@ -485,7 +487,7 @@ export function startSky({ canvas, face, cursor, onFail }: SkyOptions): () => vo
     window.removeEventListener('pointercancel', onPointerEnd)
     document.documentElement.removeEventListener('pointerleave', onLeave)
     canvas.removeEventListener('webglcontextlost', onContextLost)
-    document.documentElement.classList.remove('sky-live')
+    document.documentElement.classList.remove('sky-live', 'sky-face')
     document.documentElement.style.removeProperty('--hero')
     cursor?.root.classList.remove('is-on')
   }
